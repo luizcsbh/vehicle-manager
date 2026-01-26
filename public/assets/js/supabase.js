@@ -1,8 +1,8 @@
 // Configuração do Supabase
 
 // Variáveis de ambiente (devem ser configuradas no arquivo .env)
-const SUPABASE_URL = 'https://seu-projeto.supabase.co';
-const SUPABASE_ANON_KEY = 'sua-chave-anon';
+const SUPABASE_URL = 'https://vkxqhzzmixydkjokeqhq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZreHFoenptaXh5ZGtqb2tlcWhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk0MjgwMzYsImV4cCI6MjA4NTAwNDAzNn0.wNkhBeNeJhI5ox3m3MLeUxxvpa_Ukj_gsrTu33tMn0Y';
 
 // Inicializar cliente Supabase
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);

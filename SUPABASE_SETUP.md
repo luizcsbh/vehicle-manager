@@ -57,7 +57,7 @@ Abra o console do navegador e execute:
 import { createClient } from '@supabase/supabase-js'
 
 const supabase = createClient(
-  'https://vkxqhzzmixydkjokeqhq.supabase.co',
+  'https://seu-projeto.supabase.co',
   'sua-chave-anon'
 )
 

@@ -1,0 +1,76 @@
+# Configuração do Netlify para Gerenciador de Gastos Veiculares
+
+[build]
+  # Diretório que será publicado
+  publish = "public"
+  
+  # Comando de build (não necessário para arquivos estáticos)
+  command = "echo 'Pronto para deploy'"
+
+[build.environment]
+  # Variáveis de ambiente para build
+  NODE_VERSION = "18"
+
+# Redirects para SPA (Single Page Application)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de segurança
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Content Security Policy
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://js.supabase.co 'unsafe-inline'; style-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; connect-src 'self' https://vkxqhzzmixydkjokeqhq.supabase.co;"
+    
+    # Proteção contra clickjacking
+    X-Frame-Options = "SAMEORIGIN"
+    
+    # Proteção contra MIME sniffing
+    X-Content-Type-Options = "nosniff"
+    
+    # Proteção contra XSS
+    X-XSS-Protection = "1; mode=block"
+    
+    # Referrer Policy
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    
+    # Permissions Policy
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# Cache para assets estáticos
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache para HTML
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Configuração de compressão
+[build.processing]
+  skip_processing = false
+
+[build.processing.css]
+  bundle = true
+  minify = true
+
+[build.processing.js]
+  bundle = true
+  minify = true
+
+[build.processing.html]
+  pretty_urls = true
+
+# Configuração de funções (se necessário no futuro)
+# [functions]
+#   directory = "netlify/functions"
+#   node_bundler = "esbuild"
+
+# Configuração de plugins (se necessário)
+# [[plugins]]
+#   package = "@netlify/plugin-nextjs"
